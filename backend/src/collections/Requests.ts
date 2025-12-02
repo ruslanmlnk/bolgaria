@@ -19,7 +19,6 @@ export const Requests: CollectionConfig = {
       label: 'Request Number',
       type: 'text',
       required: true,
-      unique: true,
     },
     {
       name: 'pin',

@@ -21,9 +21,21 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+    cors: [
+    'https://publicbgmjs.com',
+    'https://admin.publicbgmjs.com',
+  ],
+
+  csrf: [
+    'https://publicbgmjs.com',
+    'https://admin.publicbgmjs.com',
+  ],
   collections: [Users, Media, Requests],
   globals: [Home],
   editor: lexicalEditor(),
+graphQL: {
+    disableIntrospectionInProduction: false,
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
