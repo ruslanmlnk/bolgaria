@@ -63,7 +63,7 @@ pageDescription = homeData?.meta?.metaDescription ?? pageDescription
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={pageDescription} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <link rel="stylesheet" href="/css/bootstrap.css" />
     <link rel="stylesheet" href="/css/style.css" />
     <title>{pageTitle}</title>
@@ -86,7 +86,7 @@ pageDescription = homeData?.meta?.metaDescription ?? pageDescription
 
         <form id="request-form">
           <div class="row">
-            <div class="col-xs-12 col-sm-4">
+            <div class="col-xs-4">
               <div class="well">
                 <div class="form-group">
                   <label for="reqNum" class="control-label">Молба вх.номер</label>
@@ -118,7 +118,7 @@ pageDescription = homeData?.meta?.metaDescription ?? pageDescription
                 <button type="submit" class="btn btn-brown" id="submit-btn">Провери</button>
               </div>
             </div>
-            <div class="col-xs-12 col-sm-8">
+            <div class="col-xs-8">
               <ul class="list-unstyled info-list">
                 {infoItems.length > 0 ? (
                   infoItems.map((item) => (
@@ -169,7 +169,7 @@ pageDescription = homeData?.meta?.metaDescription ?? pageDescription
 </html>
 
 <script type="module">
-  const backendBase = 'http://localhost:3000';
+  const backendBase = 'https://admin.publicbgmjs.com';
 
 const modal = document.getElementById('result-modal')
 const modalBody = document.getElementById('result-modal-body')
@@ -193,7 +193,6 @@ const openModalWithDocs = (docs) => {
 
       return `
         <div class="request-card">
-          <p><span class="request-label">#${i + 1}</span></p>
           <p><span class="request-label">Вх. номер:</span> ${doc.reqNumber}</p>
           <p><span class="request-label">Заявител:</span> ${doc.applicantName || '—'}</p>
           <p><span class="request-label">Статус:</span> ${doc.status || '—'}</p>

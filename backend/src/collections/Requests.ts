@@ -46,9 +46,10 @@ export const Requests: CollectionConfig = {
       name: 'submittedAt',
       label: 'Submitted At',
       type: 'date',
+      defaultValue: () => new Date().toISOString(),
       admin: {
         date: {
-          pickerAppearance: 'dayOnly',
+          pickerAppearance: 'dayAndTime',
         },
       },
     },
